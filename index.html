@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 | Nobel Ki Aur Se</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;min-height:100vh;color:white;text-align:center;overflow-x:hidden;background:linear-gradient(135deg,#240018,#8e245b,#ed82ac,#380024);background-size:400% 400%;animation:bg 12s infinite alternate}
+@keyframes bg{0%{background-position:0 50%}100%{background-position:100% 50%}}
+.login,.welcome{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:25px}
+.login-box,.message-box{width:100%;max-width:650px;padding:35px 22px;border:1px solid #ffc0d9;border-radius:25px;background:rgba(40,0,30,.65);box-shadow:0 0 35px #ff80b5;backdrop-filter:blur(10px)}
+h1{color:#ffd1e3;font-size:clamp(30px,6vw,48px);margin:18px 0;text-shadow:0 0 15px #ff8fbd}
+h2{color:#ffb7d2;margin:20px 0}
+input{width:90%;max-width:350px;padding:14px;border:none;border-radius:25px;margin:12px;text-align:center;font-size:16px}
+button{padding:13px 28px;border:none;border-radius:30px;color:white;background:linear-gradient(45deg,#ff3385,#b00058);font-size:17px;cursor:pointer;box-shadow:0 0 15px #ff8fbd;margin:12px}
+button:hover{transform:scale(1.06)}
+.welcome{display:none}
+.message-box p{font-size:17px;line-height:1.9;margin:15px 0}
+.flowers{font-size:35px;animation:flower 2s infinite alternate}
+@keyframes flower{to{transform:scale(1.15) rotate(5deg)}}
+#countdown{font-size:clamp(25px,6vw,40px);color:#fff0a6;margin:25px 0;font-weight:bold}
+.heart{position:fixed;bottom:-30px;animation:float 8s linear infinite;pointer-events:none;z-index:0}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.signature{color:#ffc3dd;font-size:22px;margin-top:25px;font-style:italic}
+.footer{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,195,221,.45);color:#ffe0ec;font-size:13px;line-height:1.8}
+#musicButton{min-width:210px}
+</style>
+</head>
+<body>
+<div class="login" id="loginPage">
+  <div class="login-box">
+    <div class="flowers">🌹💗🌹</div>
+    <h1>Welcome Dear Friend</h1>
+    <h2>New Year 2027 Celebration</h2>
+    <p>A beautiful surprise is waiting for you...<br>Enter your name and receive a special New Year message.</p>
+    <input type="text" id="username" placeholder="Enter Your Beautiful Name" autocomplete="name">
+    <br>
+    <button onclick="login()">Enter The Celebration ❤️</button>
+    <p>🌸 With Love, Nobel Ki Aur Se 🌸</p>
+  </div>
+</div>
+
+<div class="welcome" id="welcomePage">
+  <div class="message-box">
+    <div class="flowers">🌹🌷💐🌷🌹</div>
+    <h1>Happy New Year 2027!</h1>
+    <h2 id="personalName">Dear Friend ❤️</h2>
+    <div id="countdown"></div>
+    <h2>Goodbye 2026... Welcome 2027! 🥹</h2>
+    <p>Some years are not just numbers on a calendar. They become beautiful memories that stay forever in our hearts.</p>
+    <p>2026 was one of those unforgettable years. We experienced beautiful moments, created special memories, made new connections, chased our dreams and learned many life lessons.</p>
+    <p>There were moments of laughter, moments of tears, moments of happiness and moments when life taught us to become stronger.</p>
+    <p>Some people became precious memories, some dreams remained incomplete, and some moments became stories that we will never forget.</p>
+    <p>But no matter what happened, every moment made us who we are today. Thank you, 2026, for all the memories! ❤️</p>
+    <div class="flowers">🌹🌹🌹</div>
+    <h2>My Heartfelt Wishes For You 💖</h2>
+    <p>May 2027 bring endless happiness, beautiful opportunities and countless reasons to smile into your life.</p>
+    <p>May your dreams come true, may your loved ones always stay close, and may every new morning bring hope, positivity and new beginnings.</p>
+    <p>Whatever remained incomplete in 2026, may you achieve it in 2027. May every pain turn into happiness, every struggle turn into success, and every tear turn into a smile.</p>
+    <p>Never stop believing in yourself. You deserve beautiful things, genuine love, endless peace and a lifetime of happiness.</p>
+    <h2>A New Year, A New Chapter,<br>A New Beginning! ✨</h2>
+    <p>Thank you for being a part of this journey. May this year give you memories worth remembering forever.</p>
+    <div class="flowers">🌹💗🌹💗🌹</div>
+    <h1>✨ Welcome 2027 ✨</h1>
+    <p class="signature">With Lots of Love &amp; Best Wishes<br><br>❤️ From Nobel Ki Aur Se ❤️</p>
+    <button id="musicButton" onclick="toggleMusic()" aria-pressed="false">🎵 Play Faded</button>
+    <div class="footer">
+      © 2027 Nobel Ki Aur Se. All Rights Reserved.<br>
+      Made with ❤️ by Nobel Ki Aur Se
+    </div>
+  </div>
+</div>
+
+<!-- Audio element for Faded.mp3 (place Faded.mp3 in the same folder as this HTML file) -->
+<audio id="bgMusic" src="Faded.mp3" loop preload="auto"></audio>
+
+<script>
+function login(){
+  const name=document.getElementById("username").value.trim();
+  if(!name){alert("Please enter your name ❤️");return;}
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("welcomePage").style.display="flex";
+  document.getElementById("personalName").innerText="Dear "+name+" ❤️";
+  createFlowers();
+  updateCountdown();
+}
+
+function updateCountdown(){
+  const target=new Date("January 1, 2027 00:00:00").getTime();
+  const timer=setInterval(()=>{
+    const distance=target-Date.now();
+    if(distance<=0){
+      document.getElementById("countdown").innerHTML="🎉 HAPPY NEW YEAR 2027 🎉";
+      clearInterval(timer);return;
+    }
+    const days=Math.floor(distance/(1000*60*60*24));
+    const hours=Math.floor((distance/(1000*60*60))%24);
+    const minutes=Math.floor((distance/(1000*60))%60);
+    const seconds=Math.floor((distance/1000)%60);
+    document.getElementById("countdown").innerHTML=
+      `${days} Days<br>${hours} Hours : ${minutes} Minutes : ${seconds} Seconds`;
+  },1000);
+}
+
+function toggleMusic(){
+  const button=document.getElementById("musicButton");
+  const audio=document.getElementById("bgMusic");
+  try{
+    if(audio.paused){
+      audio.play().then(()=>{
+        button.textContent="⏸ Pause Music";
+        button.setAttribute("aria-pressed","true");
+      }).catch(()=>{
+        alert("Music could not start. Please check that Faded.mp3 is in the same folder as this HTML file, or try another browser.");
+      });
+    }else{
+      audio.pause();
+      button.textContent="🎵 Play Faded";
+      button.setAttribute("aria-pressed","false");
+    }
+  }catch(error){
+    alert("Music could not start in this browser. Please try another browser or check its audio settings.");
+  }
+}
+
+function createFlowers(){
+  const symbols=["🌹","🌸","💗","🌷","❤️","✨"];
+  setInterval(()=>{
+    const flower=document.createElement("div");
+    flower.className="heart";
+    flower.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+    flower.style.left=Math.random()*100+"vw";
+    flower.style.fontSize=(20+Math.random()*25)+"px";
+    flower.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(flower);
+    setTimeout(()=>flower.remove(),10000);
+  },500);
+}
+</script>
+</body>
+</html>
